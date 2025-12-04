@@ -27,3 +27,21 @@ def pregunta_08():
      (9, ['A', 'B', 'C', 'E'])]
 
     """
+    asociaciones = {}
+    with open("./files/input/data.csv", "r") as file:
+
+        for line in file:
+
+            parts = line.strip().split("\t")
+            letra = parts[0]
+            valor = int(parts[1])
+
+            if valor in asociaciones:
+                if letra not in asociaciones[valor]:
+                    asociaciones[valor].append(letra)
+            else:
+                asociaciones[valor] = [letra]
+
+    resultado = sorted((valor, sorted(letras)) for valor, letras in asociaciones.items())
+    return resultado
+print(pregunta_08())

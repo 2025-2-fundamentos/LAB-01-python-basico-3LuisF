@@ -26,3 +26,25 @@ def pregunta_06():
      ('jjj', 5, 17)]
 
     """
+    valores_por_clave = {}
+    with open("./files/input/data.csv", "r") as file:
+
+        for line in file:
+
+            parts = line.strip().split("\t")
+            diccionario_str = parts[4]
+            pares = diccionario_str.split(",")
+
+            for par in pares:
+                clave, valor_str = par.split(":")
+                valor = int(valor_str)
+
+                if clave in valores_por_clave:
+                    min_actual, max_actual = valores_por_clave[clave]
+                    valores_por_clave[clave] = (min(min_actual, valor), max(max_actual, valor))
+                else:
+                    valores_por_clave[clave] = (valor, valor)
+
+    resultado = sorted((clave, min_valor, max_valor) for clave, (min_valor, max_valor) in valores_por_clave.items())
+    return resultado
+print(pregunta_06())

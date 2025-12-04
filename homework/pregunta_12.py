@@ -15,3 +15,16 @@ def pregunta_12():
     {'A': 177, 'B': 187, 'C': 114, 'D': 136, 'E': 324}
 
     """
+    letras = {}
+
+    with open("./files/input/data.csv") as file:
+        for fila in file:
+            columnas = fila.strip().split("\t")  
+            letra = columnas[0]                  
+
+            for elemento in columnas[4].split(","): 
+                numero = int(elemento.split(":")[1])
+                letras[letra] = letras.get(letra, 0) + numero
+
+    return dict(sorted(letras.items()))
+print(pregunta_12())

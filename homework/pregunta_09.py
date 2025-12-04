@@ -24,3 +24,24 @@ def pregunta_09():
      'jjj': 18}}
 
     """
+    conteo_claves = {}
+    with open("./files/input/data.csv", "r") as file:
+
+        for line in file:
+
+            parts = line.strip().split("\t")
+            diccionario_str = parts[4]
+            pares = diccionario_str.split(",")
+
+            for par in pares:
+                clave, _ = par.split(":")
+
+                if clave in conteo_claves:
+                    conteo_claves[clave] += 1
+                else:
+                    conteo_claves[clave] = 1
+    #organizar el diccionario por claves
+    conteo_claves = dict(sorted(conteo_claves.items()))
+
+    return conteo_claves
+print(pregunta_09())

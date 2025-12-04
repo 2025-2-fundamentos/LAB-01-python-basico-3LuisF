@@ -14,3 +14,15 @@ def pregunta_01():
     214
 
     """
+    suma = 0
+    with open("./files/input/data.csv", "r") as file:
+
+        for line in file:
+
+            parts = line.strip().split("\t")
+            if parts[1].isdigit():
+                suma += int(parts[1])
+
+    return suma
+        
+print(pregunta_01())

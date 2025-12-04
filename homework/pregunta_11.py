@@ -16,3 +16,23 @@ def pregunta_11():
 
 
     """
+    suma_por_letra = {}
+    with open("./files/input/data.csv", "r") as file:
+
+        for line in file:
+
+            parts = line.strip().split("\t")
+            valor_columna_2 = int(parts[1])
+            letras_columna_4 = parts[3].split(",")
+
+            for letra in letras_columna_4:
+                if letra in suma_por_letra:
+                    suma_por_letra[letra] += valor_columna_2
+                else:
+                    suma_por_letra[letra] = valor_columna_2
+
+    # Organizar el diccionario por claves
+    suma_por_letra = dict(sorted(suma_por_letra.items()))
+
+    return suma_por_letra
+print(pregunta_11())
